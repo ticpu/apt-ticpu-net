@@ -169,12 +169,16 @@ for suite in "${!suite_files[@]}"; do
     # refuses that, and rightly — but it is not an error here, there is simply
     # nothing new to deliver. Skipping keeps one aborted package from stopping
     # the suites that follow.
-    present=$("${REPREPRO[@]}" list "$suite" | awk '{print $2, $3}' | sort -u)
+    # ${architecture} is the control field, so an arch:all package listed under
+    # every target arch collapses to one line.
+    # shellcheck disable=SC2016  # reprepro's own field syntax, not shell expansion
+    present=$("${REPREPRO[@]}" --list-format '${package} ${version} ${architecture}\n' list "$suite" | sort -u)
     add=()
     for f in ${suite_files[$suite]}; do
-        nv="$(dpkg-deb -f "$f" Package) $(dpkg-deb -f "$f" Version)"
-        if grep -qxF "$nv" <<<"$present"; then
-            echo "$suite: $nv already present, skipping"
+        # shellcheck disable=SC2016  # dpkg-query field syntax, not shell expansion
+        nva=$(dpkg-deb -W --showformat='${Package} ${Version} ${Architecture}' "$f")
+        if grep -qxF "$nva" <<<"$present"; then
+            echo "$suite: $nva already present, skipping"
             continue
         fi
         add+=("$f")

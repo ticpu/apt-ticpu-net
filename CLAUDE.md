@@ -156,7 +156,8 @@ that window; the other order merely serves a stale index for a few seconds.
 Never rsync `$BASE_DIR` recursively — each of its three directories has its own
 destination, and `db/` under the web root is not one of them.
 
-`ingest.sh` **skips a package already present at the same name and version.**
+`ingest.sh` **skips a package already present at the same name, version and
+architecture.**
 Every release rebuilds every package, so ones whose version did not change come
 back with different bytes; reprepro refuses two builds under one version and
 aborts the whole run. That once left resolute without the podman a release
