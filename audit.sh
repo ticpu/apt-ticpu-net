@@ -13,12 +13,12 @@ mkdir -p "$WORKDIR"
 trap 'rm -rf "$WORKDIR"' EXIT
 
 # shellcheck disable=SC2016  # reprepro's own field syntax, not shell expansion
-LIST_FORMAT='${package}\t${$fullfilename}\n'
+LIST_FORMAT='${$fullfilename}\n'
 
 fail=0
 for suite in "${SUITES[@]}"; do
-    while IFS=$'\t' read -r package file; do
-        elf=$(deb_glibc_floor "$file" "$WORKDIR/$suite/$package")
+    while IFS= read -r file; do
+        elf=$(deb_glibc_floor "$file" "$WORKDIR/$suite/${file##*/}")
         IFS=$'\t' read -r interp floor <<<"$elf"
         check_floor_against_suite "${file##*/}" "$floor" "$interp" "$suite" || fail=1
     done < <("${REPREPRO[@]}" --list-format "$LIST_FORMAT" list "$suite" | sort -u)
