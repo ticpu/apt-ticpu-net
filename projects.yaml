@@ -78,3 +78,13 @@
   assets:
   - glob: keyleds*_*.deb
     suites: [trixie, noble, resolute]
+
+# v1.3.6 is its first release carrying a .deb; earlier tags have neither debs
+# nor signatures.
+- name: rust-unityextractor
+  repo: ticpu/rust-unityextractor
+  signed: true
+  version_from_tag: true
+  assets:
+  - glob: rust-unityextractor_*.deb
+    suites: [bookworm, trixie, noble, resolute, generic]
