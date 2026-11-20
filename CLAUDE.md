@@ -203,9 +203,10 @@ the documentation around them, which is the split that makes `git log --grep
 '^package:'` answer what the archive gained and lost. The `feat: carry …`
 commits predate the prefix.
 
-**Push main once the work is done**, without waiting to be asked. An ingest
-publishes to p4 straight away, so an unpushed `projects.yaml` leaves GitHub
-describing an archive that no longer exists.
+**Pull main before starting and push it once the work is done**, without
+waiting to be asked. An ingest publishes to p4 straight away, so a stale or
+unpushed `projects.yaml` leaves GitHub describing an archive that no longer
+exists.
 
 ## Gotchas
 
