@@ -44,13 +44,14 @@
   - glob: ticpu-claude-command-hook_*.deb
     suites: [bookworm, trixie, noble, resolute, generic]
 
+# Dynamically linked against glibc, so it takes no generic.
 - name: claude-conversation-search-mcp
   repo: ticpu/claude-conversation-search-mcp
   signed: true
   version_from_tag: true
   assets:
   - glob: claude-conversation-search_*.deb
-    suites: [bookworm, trixie, noble, resolute, generic]
+    suites: [bookworm, trixie, noble, resolute]
 
 - name: ccusage-statusline-rs
   repo: ticpu/ccusage-statusline-rs

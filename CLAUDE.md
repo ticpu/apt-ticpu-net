@@ -34,7 +34,7 @@ names. The projects are the source of truth for their own packaging.
 | fslog | [freeswitch-log-parser](https://github.com/ticpu/freeswitch-log-parser) | all five | yes |
 | fs-cli | [fs_cli-rs](https://github.com/ticpu/fs_cli-rs) | all five | yes |
 | ticpu-claude-command-hook | [ticpu-claude-command-hook](https://github.com/ticpu/ticpu-claude-command-hook) | all five | yes |
-| claude-conversation-search | [claude-conversation-search-mcp](https://github.com/ticpu/claude-conversation-search-mcp) | all five | yes |
+| claude-conversation-search | [claude-conversation-search-mcp](https://github.com/ticpu/claude-conversation-search-mcp) | bookworm, trixie, noble, resolute | yes |
 | ccusage-statusline-rs | [ccusage-statusline-rs](https://github.com/ticpu/ccusage-statusline-rs) | all five | yes |
 | ticpu-archive-keyring | here, `make keyring` | all five | n/a |
 
