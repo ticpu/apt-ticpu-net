@@ -61,6 +61,14 @@
   - glob: ccusage-statusline-rs_*.deb
     suites: [bookworm, trixie, noble, resolute, generic]
 
+- name: s3-fleet
+  repo: ticpu/s3-fleet
+  signed: true
+  version_from_tag: true
+  assets:
+  - glob: s3-fleet_*.deb
+    suites: [bookworm, trixie, noble, resolute, generic]
+
 # The one dynamically linked package here: C++ against Qt and libudev, so it
 # takes neither generic nor bookworm, whose glibc 2.36 is below its 2.38.
 - name: keyleds
