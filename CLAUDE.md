@@ -36,15 +36,16 @@ names. The projects are the source of truth for their own packaging.
 | ticpu-claude-command-hook | [ticpu-claude-command-hook](https://github.com/ticpu/ticpu-claude-command-hook) | all five | yes |
 | claude-conversation-search | [claude-conversation-search-mcp](https://github.com/ticpu/claude-conversation-search-mcp) | bookworm, trixie, noble, resolute | yes |
 | ccusage-statusline-rs | [ccusage-statusline-rs](https://github.com/ticpu/ccusage-statusline-rs) | all five | yes |
+| s3-fleet | [s3-fleet](https://github.com/ticpu/s3-fleet) | all five | yes |
 | ticpu-archive-keyring | here, `make keyring` | all five | n/a |
 
 Everything ingested is signature-verified. Nothing here is `signed: false`, and
 adding a project that way should be a deliberate, temporary decision.
 
-ccusage-statusline-rs is the one package with no `Depends` at all, and that is
-correct: it links static-pie against musl, so there is no interpreter and no
-`DT_NEEDED`. Its packaging fails the build if dynamic linking ever reappears,
-which is what makes `generic` safe for it rather than merely convenient.
+ccusage-statusline-rs and s3-fleet carry no `Depends` at all, and that is
+correct: they link static against musl, so there is no interpreter and no
+`DT_NEEDED`. Their packaging fails the build if dynamic linking ever reappears,
+which is what makes `generic` safe for them rather than merely convenient.
 
 ### What a project has to do to be carried
 
